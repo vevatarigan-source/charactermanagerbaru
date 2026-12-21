@@ -1,68 +1,54 @@
-# Character Manager — TP3 (Java Visual SIH-6406)
+# TP5 — Character Manager
+## Implementasi Core, Mini-Challenge, dan Fitur Analitik
+
+---
 
 ## 1. Deskripsi Project
 
-Character Manager merupakan program sederhana berbasis Java yang digunakan untuk mengelola data karakter dalam sebuah game. Program ini menerapkan konsep dasar Object-Oriented Programming (OOP), seperti class, object, constructor, encapsulation, getter, setter, dan enum.
+Character Manager merupakan program sederhana berbasis Java yang digunakan untuk mengelola data karakter. Program ini menerapkan konsep Object-Oriented Programming (OOP), khususnya penggunaan class, object, constructor, encapsulation, reference, static variable, dan method.
 
-Pada TP3 ini, program dikembangkan dengan menambahkan fitur mana, validasi nilai mana, pengecekan status karakter menggunakan method `isAlive()`, serta simulasi peningkatan level karakter (*level up*).
+Project ini dikembangkan sebagai implementasi materi AP6 dengan tujuan memahami bagaimana objek dikelola melalui sebuah class manager serta bagaimana menjaga keamanan data agar tidak dapat diubah secara langsung dari luar class.
 
-## 2. Screenshot Hasil Program
+## 2.Fitur mandiri getTypeSummary()
+getTypeSummary() merangkum jumlah karakter untuk setiap tipe (WARRIOR, MAGE, ARCHER, HEALER) dalam satu String, misalnya untuk ditampilkan di GUI pada sprint berikutnya. Method ini mengembalikan String, bukan characterList atau salinannya, karena String tidak dapat diubah dari luar. Pemanggil hanya menerima hasil hitungan dan tidak pernah memegang reference ke list internal, sehingga Encapsulation terjaga dan perubahan data hanya bisa lewat addCharacter() dan removeCharacter(). Method memakai CharacterType.values(), sehingga jika kelak ditambah tipe baru seperti NECROMANCER, method ini otomatis ikut menghitungnya tanpa perlu diubah.
 
-Berikut merupakan bukti hasil program Character Manager yang berhasil dijalankan melalui terminal.
+## 3.Screenshot Hasil Program
+Berikut merupakan bukti hasil program Character Manager yang berhasil dijalankan melalui terminal
+![alt text](<Hasil Terminal TP5.png>)
 
-**Screenshot Output Terminal:**
+## 4. Struktur Folder Project
 
-> ![alt text](<Hasil Terminal TP3.png>)
-
-
-## 3. Struktur Folder Project
-
-Struktur folder project Character Manager adalah sebagai berikut:
+Struktur folder project:
 
 ```text
 CharacterManager/
 │
 ├── src/
-│   ├── com/
-│   │   └── unpri/
-│   │       └── charactermanager/
-│   │           │
-│   │           ├── model/
-│   │           │   ├── Character.java
-│   │           │   └── CharacterType.java
-│   │           │
-│   │           └── Main.java
-│   │
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterType.java
+│               │   └── CharacterManager.java
+│               │
+│               └── Main.java
 │
-├── README.md
-
+└── README.md
 ```
-
-## 4. Teknologi yang Digunakan
-
-- Bahasa pemrograman: Java Visual
-- JDK: 17
-- Code Editor: Visual Studio Code
-- Version Control: Git
-- Repository: GitHub
-
-## 5. Identitas Mahasiswa
-
-- **Nama Lengkap:** [Veva Br Tarigan]
-- **NIM:** [253303621280]
-- **Program Studi:** Sistem Informasi
-- **Universitas:** Universitas Prima Indonesia
-- **Mata Kuliah:** Java Visual
-- **Tugas:** TP3 — Character Manager
-
-## 6. Dokumentasi Analisis Desain & Ekosistem Java
-
-Dokumen analisis Bagian D dapat diakses melalui Google Docs berikut:
-
-**Link Google Docs:** [https://drive.google.com/file/d/1bg5ZWmzMlZcuY5KX--9fdRuR5Nn3X4Yj/view?usp=drive_link]
 
 ---
 
-**Character Manager — TP3**
-Java Visual SIH-6406
-Universitas Prima Indonesia
+Nama Lengkap: [Veva Br Tarigan]
+NIM: [253303621280]
+Program Studi: Sistem Informasi
+Universitas: Universitas Prima Indonesia
+Mata Kuliah: Java Visual
+Tugas: TP5 — Character Manager
+
+## 5. Dokumentasi Analisis Desain & Ekosistem Java
+Dokumen analisis Bagian D dapat diakses melalui Google Docs berikut:
+
+Link Google Docs: [https://drive.google.com/file/d/1blpPkhsRcbJVtXTYbbwyqhOFc7aUapwC/view?usp=drive_link]
+
+
