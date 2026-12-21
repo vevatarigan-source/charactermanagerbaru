@@ -1,24 +1,41 @@
-# TP5 — Character Manager
-## Implementasi Core, Mini-Challenge, dan Fitur Analitik
+# TP8 — Character Manager GUI (Java Swing)
 
----
+## A. Implementasi Dasar
 
-## 1. Deskripsi Project
+Pada TP8 ini, aplikasi Character Manager dikembangkan menggunakan Java Swing untuk menampilkan data karakter dalam bentuk GUI (Graphical User Interface).
 
-Character Manager merupakan program sederhana berbasis Java yang digunakan untuk mengelola data karakter. Program ini menerapkan konsep Object-Oriented Programming (OOP), khususnya penggunaan class, object, constructor, encapsulation, reference, static variable, dan method.
+Implementasi yang dilakukan meliputi:
 
-Project ini dikembangkan sebagai implementasi materi AP6 dengan tujuan memahami bagaimana objek dikelola melalui sebuah class manager serta bagaimana menjaga keamanan data agar tidak dapat diubah secara langsung dari luar class.
+1. Membuat `MainWindow.java` di dalam package `view`.
+2. Menggunakan `JFrame` sebagai jendela utama aplikasi.
+3. Mengatur judul jendela dan ukuran tampilan agar sesuai.
+4. Menampilkan daftar karakter secara dinamis menggunakan perulangan (`loop`).
+5. Menggunakan `SwingUtilities.invokeLater()` pada `Main.java` untuk menjalankan GUI pada Event Dispatch Thread (EDT).
 
-## 2.Fitur mandiri getTypeSummary()
-getTypeSummary() merangkum jumlah karakter untuk setiap tipe (WARRIOR, MAGE, ARCHER, HEALER) dalam satu String, misalnya untuk ditampilkan di GUI pada sprint berikutnya. Method ini mengembalikan String, bukan characterList atau salinannya, karena String tidak dapat diubah dari luar. Pemanggil hanya menerima hasil hitungan dan tidak pernah memegang reference ke list internal, sehingga Encapsulation terjaga dan perubahan data hanya bisa lewat addCharacter() dan removeCharacter(). Method memakai CharacterType.values(), sehingga jika kelak ditambah tipe baru seperti NECROMANCER, method ini otomatis ikut menghitungnya tanpa perlu diubah.
+## B. Perluasan Data dan Mini-Challenge
 
-## 3.Screenshot Hasil Program
-Berikut merupakan bukti hasil program Character Manager yang berhasil dijalankan melalui terminal
-![alt text](<Hasil Terminal TP5.png>)
+Pada bagian ini dilakukan penambahan minimal dua karakter baru sehingga jumlah keseluruhan menjadi minimal lima karakter.
 
-## 4. Struktur Folder Project
+### 2. Mini-Challenge: Rata-rata Level
 
-Struktur folder project:
+Mini-Challenge pada TP8 adalah menambahkan JLabel yang menampilkan statistik rata-rata level seluruh karakter.
+
+Rumus yang digunakan:
+
+Rata-rata Level = Total Seluruh Level / Jumlah Karakter
+
+Nilai rata-rata dihitung berdasarkan data karakter yang tersedia di dalam aplikasi, sehingga hasil statistik akan berubah secara otomatis ketika data karakter ditambahkan atau diubah.
+
+## Screenshot MainWindow
+Sebelum data diubah (Gandalf level 7, rata-rata level 4.20):
+
+![alt text](<sebelum TP8.png>)
+
+Sesudah data diubah (Gandalf level 10, rata-rata level 4.80):
+
+![alt text](<Sesudah TP8.png>)
+
+### Struktur File
 
 ```text
 CharacterManager/
@@ -27,28 +44,38 @@ CharacterManager/
 │   └── com/
 │       └── unpri/
 │           └── charactermanager/
+│               ├── Main.java
+│               │
 │               ├── model/
 │               │   ├── Character.java
 │               │   ├── CharacterType.java
 │               │   └── CharacterManager.java
 │               │
-│               └── Main.java
+│               └── view/
+│                   └── MainWindow.java
+│
+├── screenshots/
+│   ├── TP8-Sebelum.png
+│   └── TP8-Sesudah.png
 │
 └── README.md
 ```
 
----
+Identitas Mahasiswa
 
-Nama Lengkap: [Veva Br Tarigan]
+Nama Lengkap: [veva Br Tarigan]
+
 NIM: [253303621280]
+
 Program Studi: Sistem Informasi
+
 Universitas: Universitas Prima Indonesia
+
 Mata Kuliah: Java Visual
-Tugas: TP5 — Character Manager
 
-## 5. Dokumentasi Analisis Desain & Ekosistem Java
-Dokumen analisis Bagian D dapat diakses melalui Google Docs berikut:
+Tugas: TP8 — Character Manager
 
-Link Google Docs: [https://drive.google.com/file/d/1blpPkhsRcbJVtXTYbbwyqhOFc7aUapwC/view?usp=drive_link]
+## Link Google Docs:
 
+[https://drive.google.com/file/d/1DqS4m4wmzCzyVjb0N3m2f1O-tNe1Z3UA/view?usp=drive_link]
 
