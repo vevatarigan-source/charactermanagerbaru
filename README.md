@@ -1,41 +1,28 @@
-# TP8 — Character Manager GUI (Java Swing)
+# TP10 — Character Manager Sprint #4
+## AppTheme, Styling, dan Mini-Challenge
 
-## A. Implementasi Dasar
+---
 
-Pada TP8 ini, aplikasi Character Manager dikembangkan menggunakan Java Swing untuk menampilkan data karakter dalam bentuk GUI (Graphical User Interface).
+## 1. Deskripsi Proyek
 
-Implementasi yang dilakukan meliputi:
+TP10 merupakan pengembangan aplikasi Character Manager pada Sprint #4 dengan menerapkan tema visual menggunakan class `AppTheme.java`.
 
-1. Membuat `MainWindow.java` di dalam package `view`.
-2. Menggunakan `JFrame` sebagai jendela utama aplikasi.
-3. Mengatur judul jendela dan ukuran tampilan agar sesuai.
-4. Menampilkan daftar karakter secara dinamis menggunakan perulangan (`loop`).
-5. Menggunakan `SwingUtilities.invokeLater()` pada `Main.java` untuk menjalankan GUI pada Event Dispatch Thread (EDT).
+Pada tahap ini, tampilan aplikasi diperbaiki agar lebih menarik, konsisten, dan mudah digunakan. Pengaturan warna, font, dan border dipusatkan di dalam `AppTheme`, sehingga `MainWindow` tidak perlu membuat pengaturan tampilan secara berulang.
 
-## B. Perluasan Data dan Mini-Challenge
+Selain itu, aplikasi dikembangkan dengan menambahkan variasi karakter berdasarkan role dan level, serta menerapkan Mini-Challenge untuk memberikan tampilan khusus kepada karakter dengan level tinggi.
+## Screenshot sebelum (v0.3) dan sesudah (v0.4)
 
-Pada bagian ini dilakukan penambahan minimal dua karakter baru sehingga jumlah keseluruhan menjadi minimal lima karakter.
+Sebelum (v0.3):
+![alt text](<Sebelum v03 TP10.png>)
 
-### 2. Mini-Challenge: Rata-rata Level
+Sesudah (v0.4):
+![alt text](<Sesudah V04 TP10.png>)
 
-Mini-Challenge pada TP8 adalah menambahkan JLabel yang menampilkan statistik rata-rata level seluruh karakter.
+## Mengapa Warna Disimpan di AppTheme dan Bukan di Character?
 
-Rumus yang digunakan:
+Warna disimpan di dalam AppTheme karena warna merupakan bagian dari tampilan aplikasi atau View, bukan bagian dari data karakter. Class Character seharusnya hanya bertanggung jawab menyimpan informasi seperti nama, role, level, HP, dan Attack Power. Dengan memisahkan pengaturan warna, kode program menjadi lebih terstruktur dan mudah dikelola. Selain itu, perubahan tema tidak perlu mengubah class Model sehingga prinsip pemisahan tanggung jawab dalam MVC tetap terjaga.
 
-Rata-rata Level = Total Seluruh Level / Jumlah Karakter
-
-Nilai rata-rata dihitung berdasarkan data karakter yang tersedia di dalam aplikasi, sehingga hasil statistik akan berubah secara otomatis ketika data karakter ditambahkan atau diubah.
-
-## Screenshot MainWindow
-Sebelum data diubah (Gandalf level 7, rata-rata level 4.20):
-
-![alt text](<sebelum TP8.png>)
-
-Sesudah data diubah (Gandalf level 10, rata-rata level 4.80):
-
-![alt text](<Sesudah TP8.png>)
-
-### Struktur File
+## 2. Struktur Project
 
 ```text
 CharacterManager/
@@ -52,18 +39,38 @@ CharacterManager/
 │               │   └── CharacterManager.java
 │               │
 │               └── view/
-│                   └── MainWindow.java
-│
-├── screenshots/
-│   ├── TP8-Sebelum.png
-│   └── TP8-Sesudah.png
+│                   ├── MainWindow.java
+│                   └── AppTheme.java
 │
 └── README.md
 ```
 
-Identitas Mahasiswa
+## 3. Implementasi AppTheme
 
-Nama Lengkap: [veva Br Tarigan]
+Class `AppTheme.java` digunakan sebagai pusat pengaturan tampilan aplikasi.
+
+Komponen yang diterapkan meliputi:
+
+- Minimal tiga warna untuk tampilan aplikasi.
+- Tiga jenis font untuk judul, isi, dan informasi karakter.
+- Border untuk memperindah kartu karakter.
+- Method `colorFor()` untuk menentukan warna berdasarkan role karakter.
+
+Dengan adanya `AppTheme`, pengaturan tampilan menjadi lebih terorganisasi dan mudah diperbarui.
+
+## 4. Implementasi MainWindow v0.4
+
+Pada versi v0.4, `MainWindow` menggunakan pengaturan tema dari `AppTheme`.
+
+Beberapa perubahan yang dilakukan:
+
+1. Kartu karakter memiliki warna sesuai role masing-masing.
+2. Komponen Swing menggunakan `setOpaque(true)` agar warna latar dapat terlihat.
+3. Pengaturan ukuran jendela menggunakan `pack()`.
+4. Warna, font, dan border diambil dari `AppTheme`.
+5. Tampilan karakter dibuat lebih rapi dan konsisten.
+
+Nama Lengkap: [Veva Br Tarigan]
 
 NIM: [253303621280]
 
@@ -73,9 +80,8 @@ Universitas: Universitas Prima Indonesia
 
 Mata Kuliah: Java Visual
 
-Tugas: TP8 — Character Manager
+Tugas: TP10 — Character Manager
 
 ## Link Google Docs:
 
-[https://drive.google.com/file/d/1DqS4m4wmzCzyVjb0N3m2f1O-tNe1Z3UA/view?usp=drive_link]
-
+[https://drive.google.com/file/d/131aAg4BB_KGFURBv_Vdb29IWTWuy1Dmu/view?usp=drive_link]
